@@ -1,0 +1,263 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0a0a0a;
+  --panel: #111111;
+  --border: #2a2a2a;
+  --accent: #c8f135;
+  --accent-dim: #8aaa20;
+  --text: #e8e8e8;
+  --muted: #555;
+  --danger: #ff4444;
+  --font-mono: 'Share Tech Mono', monospace;
+  --font-display: 'Bebas Neue', sans-serif;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* CRT scanline overlay */
+.scanlines {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.18) 2px,
+    rgba(0,0,0,0.18) 4px
+  );
+  z-index: 100;
+  opacity: 0.5;
+}
+
+.container {
+  width: 380px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 40px 36px;
+  position: relative;
+  animation: flicker 0.15s ease-in-out;
+}
+
+/* corner tick marks */
+.container::before,
+.container::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--accent);
+  border-style: solid;
+}
+.container::before {
+  top: -1px; left: -1px;
+  border-width: 2px 0 0 2px;
+}
+.container::after {
+  bottom: -1px; right: -1px;
+  border-width: 0 2px 2px 0;
+}
+
+@keyframes flicker {
+  0%   { opacity: 0.7; }
+  50%  { opacity: 1; }
+  100% { opacity: 1; }
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ── SETUP SCREEN ── */
+.title-block {
+  margin-bottom: 36px;
+}
+
+.subtitle {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--accent-dim);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 72px;
+  line-height: 0.9;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+
+/* ── INPUTS ── */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.input-group label {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+input[type="number"] {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 22px;
+  padding: 8px 0;
+  outline: none;
+  width: 100%;
+  transition: border-color 0.2s;
+}
+
+input[type="number"]:focus {
+  border-bottom-color: var(--accent);
+}
+
+input[type="number"]::placeholder {
+  color: var(--muted);
+  font-size: 16px;
+}
+
+/* remove number spinners */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; }
+/* input[type=number] { -moz-appearance: textfield; } */
+
+/* ── BUTTONS ── */
+button {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 12px 24px;
+  background: var(--accent);
+  color: #000;
+  border: none;
+  cursor: pointer;
+  transition: background  0.15s, transform 0.1s;
+  width: 100%;
+}
+
+button:hover {
+  background: #d9ff40;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+.quit-btn {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+  width: auto;
+  flex: 1;
+}
+
+.quit-btn:hover {
+  background: var(--danger);
+  color: #fff;
+}
+
+.btn-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.btn-row button:first-child {
+  flex: 2;
+}
+
+/* ── HUD ── */
+.hud {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 14px;
+}
+
+/* ── PROMPT LINE ── */
+.prompt-line {
+  margin-bottom: 20px;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+}
+
+.caret {
+  color: var(--accent);
+  margin-right: 8px;
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+#hint-text {
+  color: var(--text);
+}
+
+/* ── PROGRESS BAR ── */
+.bar-container {
+  height: 2px;
+  background: var(--border);
+  width: 100%;
+  overflow: hidden;
+}
+
+.bar {
+  height: 100%;
+  background: var(--accent);
+  width: 0%;
+  transition: width 0.4s ease;
+}
+
+/* ── RESULT SCREEN ── */
+.result-title {
+  font-family: var(--font-display);
+  font-size: 64px;
+  line-height: 1;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+.result-title.fail {
+  color: var(--danger);
+}
+
+.result-msg {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
