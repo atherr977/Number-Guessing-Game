@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Number Guesser</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="scanlines"></div>
+
+  <div class="container" id="setup-screen">
+    <div class="title-block">
+      <p class="subtitle">— terminal game —</p>
+      <h1 class="title">GUESS<br>THE<br>NUMBER</h1>
+    </div>
+    <div class="input-group">
+      <label for="max-input">SET MAX NUMBER</label>
+      <input type="number" id="max-input" min="1" placeholder="e.g. 100" />
+    </div>
+    <button id="start-btn" onclick="startGame()">INITIALIZE</button>
+  </div>
+
+  <div class="container hidden" id="game-screen">
+    <div class="hud">
+      <span>RANGE: 1 – <span id="hud-max">?</span></span>
+      <span>ATTEMPTS: <span id="hud-attempts">0</span></span>
+    </div>
+    <div class="prompt-line">
+      <span class="caret">&gt;_</span>
+      <span id="hint-text">ENTER YOUR GUESS</span>
+    </div>
+    <div class="input-group">
+      <input type="number" id="guess-input" placeholder="your guess..." autofocus />
+    </div>
+    <div class="btn-row">
+      <button onclick="makeGuess()">SUBMIT</button>
+      <button class="quit-btn" onclick="quitGame()">QUIT</button>
+    </div>
+    <div class="bar-container">
+      <div class="bar" id="progress-bar"></div>
+    </div>
+  </div>
+
+  <div class="container hidden" id="result-screen">
+    <div class="result-title" id="result-title">YOU GOT IT</div>
+    <p class="result-msg" id="result-msg"></p>
+    <button onclick="resetGame()">PLAY AGAIN</button>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
