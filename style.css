@@ -261,3 +261,17 @@ button:active {
   line-height: 1.7;
   margin-bottom: 32px;
 }
+
+ .watermark {
+  position: fixed;
+  bottom: 50px;          /* Distance from the bottom edge */
+  left: 50%;             /* Start halfway across the screen */
+  transform: translateX(-50%); /* Perfect horizontal centering */
+  opacity: 0.5;          /* Makes it slightly faded/transparent */
+  font-family: 'Share Tech Mono', monospace; /* Match your game's font */
+  font-size: 14px;
+  color: #231515;        /* Subtle text color */
+  pointer-events: none;  /* Prevents it from interfering with clicks */
+  z-index: 100;          /* Keeps it on top of other elements */
+  background-color: #c4aec0;
+}
