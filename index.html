@@ -2,58 +2,131 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Number Guesser</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guess the Number</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="style.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Bebas+Neue&display=swap" rel="stylesheet"/>
 </head>
 <body>
 
-  <div class="scanlines"></div>
+  <main class="stage">
+    <!-- Setup Screen -->
+    <section class="container" id="setup-screen" aria-labelledby="setup-heading">
+      <div class="card-top">
+        <span class="eyebrow">
+          <svg class="eyebrow-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="14" height="14" rx="3.5" stroke="currentColor" stroke-width="1.6"/>
+            <circle cx="6.2" cy="6.2" r="1.2" fill="currentColor"/>
+            <circle cx="9" cy="9" r="1.2" fill="currentColor"/>
+            <circle cx="11.8" cy="11.8" r="1.2" fill="currentColor"/>
+          </svg>
+          Solo · 1 to Max
+        </span>
+        <span class="edition">No. 01</span>
+      </div>
 
-  <div class="container" id="setup-screen">
-    <div class="title-block">
-      <p class="subtitle">— terminal game —</p>
-      <h1 class="title">GUESS<br>THE<br>NUMBER</h1>
-    </div>
-    <div class="input-group">
-      <label for="max-input">SET MAX NUMBER</label>
-      <input type="number" id="max-input" min="1" placeholder="e.g. 100" />
-    </div>
-    <button id="start-btn" onclick="startGame()">INITIALIZE</button>
-  </div>
+      <div class="title-block">
+        <h1 class="title" id="setup-heading">Guess the<br /><em>number</em></h1>
+        <p class="subtitle">Pick an upper limit. I’ll secretly lock in a whole number between 1 and your max.</p>
+      </div>
 
-  <div class="container hidden" id="game-screen">
-    <div class="hud">
-      <span>RANGE: 1 – <span id="hud-max">?</span></span>
-      <span>ATTEMPTS: <span id="hud-attempts">0</span></span>
-    </div>
-    <div class="prompt-line">
-      <span class="caret">&gt;_</span>
-      <span id="hint-text">ENTER YOUR GUESS</span>
-    </div>
-    <div class="input-group">
-      <input type="number" id="guess-input" placeholder="your guess..." autofocus />
-    </div>
-    <div class="btn-row">
-      <button onclick="makeGuess()">SUBMIT</button>
-      <button class="quit-btn" onclick="quitGame()">QUIT</button>
-    </div>
-    <div class="bar-container">
-      <div class="bar" id="progress-bar"></div>
-    </div>
-  </div>
+      <div class="input-group">
+        <label for="max-input">Upper limit</label>
+        <div class="input-wrap">
+          <span class="input-prefix" aria-hidden="true">1 –</span>
+          <input
+            type="number"
+            id="max-input"
+            min="1"
+            inputmode="numeric"
+            placeholder="100"
+          />
+        </div>
+        <div class="preset-row" aria-label="Quick presets">
+          <button type="button" class="chip" onclick="document.getElementById('max-input').value='20';document.getElementById('max-input').focus()">20</button>
+          <button type="button" class="chip" onclick="document.getElementById('max-input').value='50';document.getElementById('max-input').focus()">50</button>
+          <button type="button" class="chip" onclick="document.getElementById('max-input').value='100';document.getElementById('max-input').focus()">100</button>
+          <button type="button" class="chip" onclick="document.getElementById('max-input').value='500';document.getElementById('max-input').focus()">500</button>
+        </div>
+      </div>
 
-  <div class="container hidden" id="result-screen">
-    <div class="result-title" id="result-title">YOU GOT IT</div>
-    <p class="result-msg" id="result-msg"></p>
-    <button onclick="resetGame()">PLAY AGAIN</button>
-  </div>
+      <button type="button" class="btn-primary" id="start-btn" onclick="startGame()">
+        Start game
+        <span class="btn-arrow" aria-hidden="true">→</span>
+      </button>
+    </section>
 
-  <div  class="watermark">
-  <!-- You're inspecting my code? Nice. We should be friends: https://www.linkedin.com/in/athar-ashraf-war-163786293/ -->
-  <p>Designed for humans. Coded by Athar Ashraf.</p>
- </div>
+    <!-- Game Screen -->
+    <section class="container hidden" id="game-screen" aria-label="Active game">
+      <div class="hud">
+        <div class="stat">
+          <span class="stat-label">Range</span>
+          <span class="stat-value">1 – <span id="hud-max">?</span></span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat">
+          <span class="stat-label">Attempts</span>
+          <span class="stat-value" id="hud-attempts">0</span>
+        </div>
+      </div>
+
+      <div class="prompt-card" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="hint-text">ENTER YOUR GUESS</span>
+      </div>
+
+      <div class="input-group">
+        <label for="guess-input">Your guess</label>
+        <input
+          type="number"
+          id="guess-input"
+          class="guess-field"
+          inputmode="numeric"
+          placeholder="Type a number…"
+          autofocus
+        />
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-primary" onclick="makeGuess()">Submit guess</button>
+        <button type="button" class="quit-btn" onclick="quitGame()">Quit</button>
+      </div>
+
+      <div class="meter">
+        <div class="meter-labels">
+          <span>Cold</span>
+          <span>Proximity</span>
+          <span>Hot</span>
+        </div>
+        <div class="bar-container">
+          <div class="bar" id="progress-bar"></div>
+        </div>
+      </div>
+
+      <p class="key-hint">Tip: hit <kbd>Enter</kbd> to submit quickly.</p>
+    </section>
+
+    <!-- Result Screen -->
+    <section class="container hidden" id="result-screen" aria-live="polite">
+      <div class="result-badge">Round complete</div>
+      <h2 class="result-title" id="result-title">YOU GOT IT</h2>
+      <p class="result-msg" id="result-msg"></p>
+      <button type="button" class="btn-primary" onclick="resetGame()">
+        Play again
+        <span class="btn-arrow" aria-hidden="true">↺</span>
+      </button>
+    </section>
+
+    <footer class="watermark">
+      <!-- You're inspecting my code? Nice. We should be friends: https://www.linkedin.com/in/athar-ashraf-war-163786293/ -->
+      <p>Designed for humans. Coded by Athar Ashraf.</p>
+    </footer>
+  </main>
 
   <script src="game.js"></script>
 </body>
